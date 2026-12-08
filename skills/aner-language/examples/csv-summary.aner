@@ -1,0 +1,19 @@
+// Run from the skill directory so the CSV path resolves.
+import aner.data
+
+var schema = data.schema()
+schema = data.column(schema, "sensor_id", "String", false)
+schema = data.column(schema, "selected", "Bool", false)
+schema = data.column(schema, "reading", "Float64", true)
+let source = data.scan_csv("examples/fixtures/readings.csv", schema, missing: "NA")
+let selected = data.filter(source, data.col("selected") == true)
+let report = data.summarize(selected, max_bytes: 1048576, batch_rows: 2)
+print(data.scanned_rows(report))
+print(data.rows(report))
+print(data.valid(report, "reading"))
+print(data.missing(report, "reading"))
+if data.valid(report, "reading") > 0 {
+    print(data.mean(report, "reading"))
+} else {
+    print("no observed readings")
+}

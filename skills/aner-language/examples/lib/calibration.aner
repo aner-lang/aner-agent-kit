@@ -1,0 +1,7 @@
+public fn corrected_total(raw: Array<Float64>, offset: Float64) -> Float64 {
+    var total = 0.0
+    for i in Range(raw.len()) {
+        total = total + (raw[i] - offset)
+    }
+    return total
+}

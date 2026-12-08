@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aner language"
+  short_description: "Write and verify native Aner analysis programs"
+  default_prompt: "Use $aner-language to translate my analysis into native Aner, run it and verify the results."

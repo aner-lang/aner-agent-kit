@@ -1,0 +1,9 @@
+import aner.ml
+import aner.tensor
+
+let training: Tensor = [[0.0], [2.0], [8.0], [10.0]]
+let labels: Tensor = [[10.0], [10.0], [30.0], [30.0]]
+let model = ml.fit_knn(features: training, labels: labels, k: 1)
+let predicted = model.predict(input: [[1.0], [9.0]])
+print(tensor.value(predicted, row: 0, column: 0))
+print(tensor.value(predicted, row: 1, column: 0))

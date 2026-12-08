@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 1,
+  "anerVersion": "0.1.3",
+  "capabilities": [
+    {
+      "id": "language.Array",
+      "namespace": "Array",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/Array.md",
+      "examples": [],
+      "symbolCount": 75
+    },
+    {
+      "id": "language.Bytes",
+      "namespace": "Bytes",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/Bytes.md",
+      "examples": [],
+      "symbolCount": 17
+    },
+    {
+      "id": "language.ContextExport",
+      "namespace": "ContextExport",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/ContextExport.md",
+      "examples": [],
+      "symbolCount": 2
+    },
+    {
+      "id": "language.Date",
+      "namespace": "Date",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/Date.md",
+      "examples": [],
+      "symbolCount": 11
+    },
+    {
+      "id": "language.DateTime",
+      "namespace": "DateTime",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/DateTime.md",
+      "examples": [],
+      "symbolCount": 13
+    },
+    {
+      "id": "language.Decimal",
+      "namespace": "Decimal",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/Decimal.md",
+      "examples": [],
+      "symbolCount": 1
+    },
+    {
+      "id": "language.Dictionary",
+      "namespace": "Dictionary",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/Dictionary.md",
+      "examples": [],
+      "symbolCount": 12
+    },
+    {
+      "id": "language.Duration",
+      "namespace": "Duration",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/Duration.md",
+      "examples": [],
+      "symbolCount": 12
+    },
+    {
+      "id": "language.DynamicArray",
+      "namespace": "DynamicArray",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/DynamicArray.md",
+      "examples": [],
+      "symbolCount": 82
+    },
+    {
+      "id": "language.FrozenArray",
+      "namespace": "FrozenArray",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/FrozenArray.md",
+      "examples": [],
+      "symbolCount": 7
+    },
+    {
+      "id": "language.List",
+      "namespace": "List",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/List.md",
+      "examples": [],
+      "symbolCount": 14
+    },
+    {
+      "id": "language.NDArray",
+      "namespace": "NDArray",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/NDArray.md",
+      "examples": [],
+      "symbolCount": 75
+    },
+    {
+      "id": "language.Optional",
+      "namespace": "Optional",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/Optional.md",
+      "examples": [],
+      "symbolCount": 6
+    },
+    {
+      "id": "language.OutputRegion",
+      "namespace": "OutputRegion",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/OutputRegion.md",
+      "examples": [],
+      "symbolCount": 9
+    },
+    {
+      "id": "language.OutputResults",
+      "namespace": "OutputResults",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/OutputResults.md",
+      "examples": [],
+      "symbolCount": 16
+    },
+    {
+      "id": "language.RandomGenerator",
+      "namespace": "RandomGenerator",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/RandomGenerator.md",
+      "examples": [],
+      "symbolCount": 9
+    },
+    {
+      "id": "language.Range",
+      "namespace": "Range",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/Range.md",
+      "examples": [],
+      "symbolCount": 8
+    },
+    {
+      "id": "language.Result",
+      "namespace": "Result",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/Result.md",
+      "examples": [],
+      "symbolCount": 7
+    },
+    {
+      "id": "language.Set",
+      "namespace": "Set",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/Set.md",
+      "examples": [],
+      "symbolCount": 12
+    },
+    {
+      "id": "language.String",
+      "namespace": "String",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/String.md",
+      "examples": [],
+      "symbolCount": 23
+    },
+    {
+      "id": "language.Time",
+      "namespace": "Time",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/Time.md",
+      "examples": [],
+      "symbolCount": 8
+    },
+    {
+      "id": "aner.agent",
+      "namespace": "agent",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/agent.md",
+      "examples": [],
+      "symbolCount": 32,
+      "import": "aner.agent"
+    },
+    {
+      "id": "aner.api",
+      "namespace": "api",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/api.md",
+      "examples": [],
+      "symbolCount": 14,
+      "import": "aner.api"
+    },
+    {
+      "id": "aner.audio",
+      "namespace": "audio",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/audio.md",
+      "examples": [],
+      "symbolCount": 54,
+      "import": "aner.audio"
+    },
+    {
+      "id": "language.core",
+      "namespace": "core",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/core.md",
+      "examples": [],
+      "symbolCount": 29
+    },
+    {
+      "id": "aner.data",
+      "namespace": "data",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "CSV operations run locally. SQLite enables group_by and join. Parquet needs Arrow/Parquet support; check data.parquet_available().",
+      "reference": "skills/aner-language/references/api/data.md",
+      "examples": [
+        "csv-summary"
+      ],
+      "symbolCount": 122,
+      "import": "aner.data"
+    },
+    {
+      "id": "aner.dataset",
+      "namespace": "dataset",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/dataset.md",
+      "examples": [],
+      "symbolCount": 46,
+      "import": "aner.dataset"
+    },
+    {
+      "id": "aner.db",
+      "namespace": "db",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "Check db.available for the native driver before connecting.",
+      "reference": "skills/aner-language/references/api/db.md",
+      "examples": [],
+      "symbolCount": 15,
+      "import": "aner.db"
+    },
+    {
+      "id": "aner.db.mongodb",
+      "namespace": "db.mongodb",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "Requires the matching compiled native database connector and access to the requested database.",
+      "reference": "skills/aner-language/references/api/db.mongodb.md",
+      "examples": [],
+      "symbolCount": 10,
+      "import": "aner.db.mongodb"
+    },
+    {
+      "id": "aner.db.mssql",
+      "namespace": "db.mssql",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "Requires the matching compiled native database connector and access to the requested database.",
+      "reference": "skills/aner-language/references/api/db.mssql.md",
+      "examples": [],
+      "symbolCount": 2,
+      "import": "aner.db.mssql"
+    },
+    {
+      "id": "aner.db.mysql",
+      "namespace": "db.mysql",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "Requires the matching compiled native database connector and access to the requested database.",
+      "reference": "skills/aner-language/references/api/db.mysql.md",
+      "examples": [],
+      "symbolCount": 2,
+      "import": "aner.db.mysql"
+    },
+    {
+      "id": "aner.db.postgres",
+      "namespace": "db.postgres",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "Requires the matching compiled native database connector and access to the requested database.",
+      "reference": "skills/aner-language/references/api/db.postgres.md",
+      "examples": [],
+      "symbolCount": 4,
+      "import": "aner.db.postgres"
+    },
+    {
+      "id": "aner.dev",
+      "namespace": "dev",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/dev.md",
+      "examples": [],
+      "symbolCount": 4,
+      "import": "aner.dev"
+    },
+    {
+      "id": "aner.gen",
+      "namespace": "gen",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "Requirements vary by model and operation. Pretrained training requires the appropriate optional build and local weights.",
+      "reference": "skills/aner-language/references/api/gen.md",
+      "examples": [],
+      "symbolCount": 146,
+      "import": "aner.gen"
+    },
+    {
+      "id": "aner.geo",
+      "namespace": "geo",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/geo.md",
+      "examples": [],
+      "symbolCount": 11,
+      "import": "aner.geo"
+    },
+    {
+      "id": "aner.image",
+      "namespace": "image",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/image.md",
+      "examples": [],
+      "symbolCount": 92,
+      "import": "aner.image"
+    },
+    {
+      "id": "aner.lidar",
+      "namespace": "lidar",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/lidar.md",
+      "examples": [],
+      "symbolCount": 19,
+      "import": "aner.lidar"
+    },
+    {
+      "id": "aner.llm",
+      "namespace": "llm",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "Provider calls need a configured service. Native model inference needs an engine-enabled build and local weights.",
+      "reference": "skills/aner-language/references/api/llm.md",
+      "examples": [],
+      "symbolCount": 51,
+      "import": "aner.llm"
+    },
+    {
+      "id": "aner.math",
+      "namespace": "math",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/math.md",
+      "examples": [],
+      "symbolCount": 17,
+      "import": "aner.math"
+    },
+    {
+      "id": "aner.media",
+      "namespace": "media",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/media.md",
+      "examples": [],
+      "symbolCount": 16,
+      "import": "aner.media"
+    },
+    {
+      "id": "aner.metrics",
+      "namespace": "metrics",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/metrics.md",
+      "examples": [],
+      "symbolCount": 7,
+      "import": "aner.metrics"
+    },
+    {
+      "id": "aner.ml",
+      "namespace": "ml",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "Check model-specific fit and predict placement. Input device and fitted model device may differ.",
+      "reference": "skills/aner-language/references/api/ml.md",
+      "examples": [
+        "knn"
+      ],
+      "symbolCount": 104,
+      "import": "aner.ml"
+    },
+    {
+      "id": "aner.nlp",
+      "namespace": "nlp",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/nlp.md",
+      "examples": [],
+      "symbolCount": 91,
+      "import": "aner.nlp"
+    },
+    {
+      "id": "aner.nn",
+      "namespace": "nn",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "Check the architecture and execution profile. CUDA/MPI/NCCL CNN overlap is experimental.",
+      "reference": "skills/aner-language/references/api/nn.md",
+      "examples": [
+        "gradient-step"
+      ],
+      "symbolCount": 147,
+      "import": "aner.nn"
+    },
+    {
+      "id": "aner.parallel",
+      "namespace": "parallel",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "Local CPU is available for eligible tasks. Worker processes, enrollment and selected device support depend on the plan and platform.",
+      "reference": "skills/aner-language/references/api/parallel.md",
+      "examples": [
+        "repeat"
+      ],
+      "symbolCount": 23,
+      "import": "aner.parallel"
+    },
+    {
+      "id": "aner.pdf",
+      "namespace": "pdf",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "Install the optional PDF worker compatible with this runtime.",
+      "reference": "skills/aner-language/references/api/pdf.md",
+      "examples": [],
+      "symbolCount": 20,
+      "import": "aner.pdf"
+    },
+    {
+      "id": "aner.plot",
+      "namespace": "plot",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/plot.md",
+      "examples": [],
+      "symbolCount": 56,
+      "import": "aner.plot"
+    },
+    {
+      "id": "aner.quantum",
+      "namespace": "quantum",
+      "stability": "experimental",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "Local CPU reference simulator.",
+      "reference": "skills/aner-language/references/api/quantum.md",
+      "examples": [],
+      "symbolCount": 28,
+      "import": "aner.quantum"
+    },
+    {
+      "id": "aner.random",
+      "namespace": "random",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/random.md",
+      "examples": [],
+      "symbolCount": 9,
+      "import": "aner.random"
+    },
+    {
+      "id": "aner.science",
+      "namespace": "science",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/science.md",
+      "examples": [],
+      "symbolCount": 20,
+      "import": "aner.science"
+    },
+    {
+      "id": "aner.secrets",
+      "namespace": "secrets",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/secrets.md",
+      "examples": [],
+      "symbolCount": 4,
+      "import": "aner.secrets"
+    },
+    {
+      "id": "aner.signal",
+      "namespace": "signal",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/signal.md",
+      "examples": [],
+      "symbolCount": 44,
+      "import": "aner.signal"
+    },
+    {
+      "id": "aner.speech",
+      "namespace": "speech",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/speech.md",
+      "examples": [],
+      "symbolCount": 39,
+      "import": "aner.speech"
+    },
+    {
+      "id": "aner.tensor",
+      "namespace": "tensor",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "Placement, admitted precision and transfer behavior depend on the operation and build.",
+      "reference": "skills/aner-language/references/api/tensor.md",
+      "examples": [
+        "knn"
+      ],
+      "symbolCount": 31,
+      "import": "aner.tensor"
+    },
+    {
+      "id": "aner.theme",
+      "namespace": "theme",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/theme.md",
+      "examples": [],
+      "symbolCount": 19,
+      "import": "aner.theme"
+    },
+    {
+      "id": "aner.token",
+      "namespace": "token",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/token.md",
+      "examples": [],
+      "symbolCount": 20,
+      "import": "aner.token"
+    },
+    {
+      "id": "aner.units",
+      "namespace": "units",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/units.md",
+      "examples": [],
+      "symbolCount": 5,
+      "import": "aner.units"
+    },
+    {
+      "id": "aner.video",
+      "namespace": "video",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/video.md",
+      "examples": [],
+      "symbolCount": 38,
+      "import": "aner.video"
+    },
+    {
+      "id": "aner.vision",
+      "namespace": "vision",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/vision.md",
+      "examples": [],
+      "symbolCount": 22,
+      "import": "aner.vision"
+    },
+    {
+      "id": "aner.viz",
+      "namespace": "viz",
+      "stability": "release-catalog",
+      "source": "editors/vscode/src/signature-catalog.cjs",
+      "backend": "See the requirements of the selected operation.",
+      "reference": "skills/aner-language/references/api/viz.md",
+      "examples": [],
+      "symbolCount": 1,
+      "import": "aner.viz"
+    }
+  ]
+}

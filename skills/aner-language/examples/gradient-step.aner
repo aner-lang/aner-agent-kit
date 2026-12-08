@@ -1,0 +1,11 @@
+import aner.nn
+
+let input: Tensor = [[2.0]]
+let target: Tensor = [[4.0]]
+var weight = nn.parameter([[1.0]])
+let initial_loss = nn.mse(nn.matmul(input, weight), target)
+print(nn.item(initial_loss))
+nn.backward(initial_loss)
+weight = nn.sgd(weight, rate: 0.125)
+print(nn.item(weight))
+print(nn.item(nn.mse(nn.matmul(input, weight), target)))

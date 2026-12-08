@@ -1,0 +1,11 @@
+let values = NDArray<Float64>(shape: List(2, 2), fill: 0.0)
+values[0, 0] = 1.0
+values[0, 1] = 4.0
+values[1, 0] = 3.0
+values[1, 1] = 8.0
+let feature_means = values.mean(axis: 0)
+print(feature_means.shape())
+print(feature_means[0, 0])
+print(feature_means[0, 1])
+let centered = values.sub(feature_means)
+print(centered[0, 1])

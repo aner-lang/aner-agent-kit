@@ -1,0 +1,16 @@
+# Aner 0.1.3 agent development kit
+
+- [Application instructions](AGENTS.md)
+- [Aner language skill](skills/aner-language/SKILL.md)
+- [Exact release identity](manifest.json)
+- [Module and type index](index/capabilities.json)
+- [Overload index](index/symbols.json)
+- [Example index](index/examples.json)
+- [Consolidated reference](llms-full.txt)
+
+- [catalog](skills/aner-language/references/catalog.md)
+- [data-science](skills/aner-language/references/data-science.md)
+- [execution](skills/aner-language/references/execution.md)
+- [language](skills/aner-language/references/language.md)
+- [python-migration](skills/aner-language/references/python-migration.md)
+- [research-methods](skills/aner-language/references/research-methods.md)

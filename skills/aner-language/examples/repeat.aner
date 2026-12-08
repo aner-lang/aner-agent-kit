@@ -1,0 +1,11 @@
+import aner.parallel
+
+fn square(parameters: List, iteration: Int64, seed: Int64) -> Float64 {
+    return Float64(iteration * iteration)
+}
+
+let results = parallel.repeat(iterations: 4, task: square, parameters: List(),
+    execution: parallel.local(workers: 1), seed: 42)
+print(results.rows())
+print(results.value(3, 0))
+print(results.mean(column: 0))

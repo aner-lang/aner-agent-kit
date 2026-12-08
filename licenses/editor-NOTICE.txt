@@ -1,0 +1,23 @@
+Aner for Visual Studio Code — license scope
+
+Copyright (c) 2026 Aner contributors
+
+The accompanying MIT license applies to the files of this extension source
+repository and package, including its source code, documentation, tests,
+packaging scripts, public API catalogs, grammar, snippets, synthetic test
+fixtures and bundled editable assets and logo artwork, except material carrying
+its own third-party license. This includes the extension's copy of the offline
+training-report renderer and its editor-facing API metadata.
+
+This grant does not license or change the license of the native Aner C++
+interpreter, compiler, runtime or other implementation outside this extension.
+Sharing an API name, generated signature record, test example or renderer with
+that project does not extend this grant to its native implementation or other
+source files. No native implementation is included in this repository or VSIX.
+
+Preserve the accompanying MIT copyright and permission notice, and any existing
+third-party notices applicable to separately included material. Development
+dependencies remain subject to their own licenses and are not bundled here.
+
+Aner names and logos identify the project. The copyright permission for artwork
+does not grant trademark rights or permission to imply project endorsement.

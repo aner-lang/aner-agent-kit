@@ -1,0 +1,9 @@
+# Execution and devices
+
+Start with the executable's own `--version` and `--help`. For an ordinary bounded CPU analysis use `aner check study.aner`, then `aner run study.aner --device cpu --max-steps 10000` when that budget fits. The positive step count limits interpreter work. For hard wall-time or memory limits, use the host's controls. Check the exit code and any error output.
+
+The [local repetition](../examples/repeat.aner) uses a typed task, four iterations and `parallel.local(workers: 1)`. It checks per-iteration values and a reduction. To compare admitted worker counts, keep the data and seeds fixed, record the effective worker count and include startup and transfer costs. Run expensive or distributed workloads within the researcher's authorization. The [research methods reference](research-methods.md) lists the release-specific enrolled-worker APIs.
+
+For a Tensor workload, check `nn.devices()` and `nn.device_available("mps")` or `nn.device_available("cuda")` after importing `aner.nn`. Record actual output placement, dtype and backend. CPU Float64 is a portable baseline. CUDA requires a compatible build, driver and device. Metal/MPS supports native Float32, and a Float64 request with the preserve policy can resolve to CPU. An explicitly requested unavailable accelerator produces an error. Tensor literals begin on CPU. Consult the [API catalog](catalog.md) for placement before allocating large inputs. Synchronize the relevant backend before reporting elapsed device time.
+
+Model choice for the coding agent is independent of Aner's execution device. A hosted coding model can produce a program that runs on the user's CPU. Likewise, an offline project kit provides language context to an already configured local agent. A cloud-backed workflow, model download or remote cluster requires its own configuration and authorization.
