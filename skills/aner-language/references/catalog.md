@@ -67,7 +67,7 @@ Search by import or receiver type, then locate the symbol heading on its page. M
 
 ## Index schema
 
-Each JSON object under `index/` contains `schemaVersion`, `anerVersion`, and one array named for the index. Paths in these indexes are relative to the kit root. A symbol ID is its case-sensitive catalog spelling. Each overload records parameter labels and types, available defaults and documentation, and its return type. The full parameter notes are in `index/symbols.json`. An overload can override the default source and stability, mark a constant or module-only call, or carry a dependent type or permitted dtype list. Capability IDs identify an import or a language lookup family. An import is listed only for directly importable namespaces. Examples have stable IDs, an Aner file, expected stdout, imports and an optional Python reference. The manifest identifies the exact source revision.
+Each JSON object under `index/` contains `schemaVersion`, `anerVersion`, and one array named for the index. Paths in these indexes are relative to the kit root. A symbol ID is its case-sensitive catalog spelling. Each overload records parameter labels and types, available defaults and documentation, and its return type. The full parameter notes are in `index/symbols.json`. An overload can override the default source and stability, mark a constant or module-only call, or carry a dependent type or permitted dtype list. Capability IDs identify an import or a language lookup family. An import is listed only for directly importable namespaces. Examples have stable IDs, an Aner file, expected stdout and imports. The manifest identifies the exact source revision.
 
 ## Coverage
 

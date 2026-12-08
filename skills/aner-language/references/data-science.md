@@ -2,7 +2,7 @@
 
 ## Summarize observations
 
-The [CSV analysis](../examples/csv-summary.aner) reads five synthetic rows. Three selected rows have measurements, one selected row is missing a measurement and one row is outside the selection. The expected observed mean is 6.0. All five rows must parse. Its [fixture](../examples/fixtures/readings.csv) and [Python calculation](../examples/python/csv_summary.py) ship together. Run these from the skill directory or copy the example and fixture with the same relative layout into the application.
+The [CSV analysis](../examples/csv-summary.aner) reads five synthetic rows. Three selected rows have measurements, one selected row is missing a measurement and one row is outside the selection. The expected observed mean is 6.0. All five rows must parse. Its [CSV fixture](../examples/fixtures/readings.csv) holds the observed values 3, 6 and 9, with one selected row missing a value. Run the example from the skill directory or copy the example and fixture with the same relative layout into the application.
 
 1. Declare each field using `data.schema()` and `data.column`. Keep leading-zero identifiers as String. Set nullability on the column and supply the intended unquoted missing token to `data.scan_csv`. Record physical units when the input has them.
 2. Build a lazy plan with `data.filter` and `data.col`. `data.summarize` consumes it with an explicit managed byte budget and batch size. Use `data.scanned_rows`, `data.rows`, `data.valid` and `data.missing` to distinguish population, selection and usable values. Handle zero observed values before asking for a mean.

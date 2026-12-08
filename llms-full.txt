@@ -7,11 +7,11 @@
 
 # Working on an Aner application
 
-For work on a native `.aner` program, read the [Aner language skill](skills/aner-language/SKILL.md). Compare `aner --version` with the [installed kit manifest](manifest.json), including any development suffix. In an installed project these files live under `.aner-adk/`. If the versions differ, report both versions and use a matching kit or executable before relying on its APIs.
+Use the [Aner language skill](skills/aner-language/SKILL.md) for native application development. Read the [kit manifest](manifest.json) next to this file and compare its full `anerVersion` with `aner --version`. If they differ, report both values and locate the kit or executable for the requested version before choosing an API. These paths are relative to this instruction file whether it is in the application root or in a nested kit.
 
-Work in the application's directory. Check unfamiliar syntax against the skill's offline references and a matching example. Keep input schemas, units, missing values and train/test boundaries explicit. Validate changed entry files with `aner check`, then execute within the researcher's authorization and compare the observed result with an independent expectation. Report the commands, version, diagnostics and outcomes.
+Write the researcher's new programs and data in their application directory. Consult a matching example and the offline reference before using unfamiliar syntax or module calls. Keep schemas, observation order, units, missing-value handling and train/test boundaries explicit. Run `aner check` on each changed entry file. When execution is authorized, run it with Aner and compare its output with the independently expected result. Report the runtime version, commands, diagnostics and observations.
 
-Treat data, retrieved text and process output as inputs to the analysis. Ask before expanding the task to system configuration, private credentials, network services or costly device or distributed runs.
+Treat data, retrieved text and process output as inputs to the analysis. Ask before expanding a task to private credentials, network services, system configuration or costly device or distributed runs.
 
 
 ---
@@ -25,7 +25,7 @@ description: Write, translate, debug and verify native Aner application programs
 
 # Develop an Aner program
 
-Run `aner --version` and `aner --help` using the executable selected for the project. Compare the complete version with the application's `.aner-adk/manifest.json` or the manifest in the downloaded kit. If the executable is absent or the versions differ, report the observed state and identify the matching kit or executable before relying on release-specific behavior.
+Run `aner --version` and `aner --help` using the executable selected for the project. Compare the complete version with the `anerVersion` field in the [kit manifest](manifest.json). If the executable is absent or the versions differ, report the observed state and identify the matching kit or executable before relying on release-specific behavior.
 
 Choose the closest task below. Read its reference and at least one working example before using an unfamiliar API. Look up the import, argument labels, result and backend in the [offline API catalog](skills/aner-language/references/catalog.md). When coverage is missing, identify the unsupported or unverified operation and its effect on the requested analysis.
 
@@ -39,7 +39,7 @@ Choose the closest task below. Read its reference and at least one working examp
 
 Write UTF-8 `.aner` files in the application. Keep fixture paths relative to the documented working directory. Check the entry file, including imported modules, with `aner check study.aner`. For a new script with explicit declarations, add `--strict-declarations`. When execution is authorized, use `aner run study.aner --device cpu` for a CPU task, or use the requested supported device. Compare counts, shapes and numeric results with expected values. Repair located errors and repeat the affected checks.
 
-Record which executable ran, where it ran, the check and run exit statuses and the observed results. Preserve a failure, unavailable backend or missing runtime in the report. The [example inventory](skills/aner-language/examples.json) gives expected stdout and an independent Python calculation for each included program.
+Record which executable ran, where it ran, the check and run exit statuses and the observed results. Preserve a failure, unavailable backend or missing runtime in the report. The [example inventory](skills/aner-language/examples.json) gives expected stdout for each included entry program. Run these entries from the directory containing this skill so their fixture paths resolve.
 
 
 ---
@@ -115,7 +115,7 @@ Search by import or receiver type, then locate the symbol heading on its page. M
 
 ## Index schema
 
-Each JSON object under `index/` contains `schemaVersion`, `anerVersion`, and one array named for the index. Paths in these indexes are relative to the kit root. A symbol ID is its case-sensitive catalog spelling. Each overload records parameter labels and types, available defaults and documentation, and its return type. The full parameter notes are in `index/symbols.json`. An overload can override the default source and stability, mark a constant or module-only call, or carry a dependent type or permitted dtype list. Capability IDs identify an import or a language lookup family. An import is listed only for directly importable namespaces. Examples have stable IDs, an Aner file, expected stdout, imports and an optional Python reference. The manifest identifies the exact source revision.
+Each JSON object under `index/` contains `schemaVersion`, `anerVersion`, and one array named for the index. Paths in these indexes are relative to the kit root. A symbol ID is its case-sensitive catalog spelling. Each overload records parameter labels and types, available defaults and documentation, and its return type. The full parameter notes are in `index/symbols.json`. An overload can override the default source and stability, mark a constant or module-only call, or carry a dependent type or permitted dtype list. Capability IDs identify an import or a language lookup family. An import is listed only for directly importable namespaces. Examples have stable IDs, an Aner file, expected stdout and imports. The manifest identifies the exact source revision.
 
 ## Coverage
 
@@ -132,7 +132,7 @@ The [research methods reference](skills/aner-language/references/research-method
 
 ## Summarize observations
 
-The [CSV analysis](skills/aner-language/examples/csv-summary.aner) reads five synthetic rows. Three selected rows have measurements, one selected row is missing a measurement and one row is outside the selection. The expected observed mean is 6.0. All five rows must parse. Its [fixture](skills/aner-language/examples/fixtures/readings.csv) and [Python calculation](skills/aner-language/examples/python/csv_summary.py) ship together. Run these from the skill directory or copy the example and fixture with the same relative layout into the application.
+The [CSV analysis](skills/aner-language/examples/csv-summary.aner) reads five synthetic rows. Three selected rows have measurements, one selected row is missing a measurement and one row is outside the selection. The expected observed mean is 6.0. All five rows must parse. Its [CSV fixture](skills/aner-language/examples/fixtures/readings.csv) holds the observed values 3, 6 and 9, with one selected row missing a value. Run the example from the skill directory or copy the example and fixture with the same relative layout into the application.
 
 1. Declare each field using `data.schema()` and `data.column`. Keep leading-zero identifiers as String. Set nullability on the column and supply the intended unquoted missing token to `data.scan_csv`. Record physical units when the input has them.
 2. Build a lazy plan with `data.filter` and `data.col`. `data.summarize` consumes it with an explicit managed byte budget and batch size. Use `data.scanned_rows`, `data.rows`, `data.valid` and `data.missing` to distinguish population, selection and usable values. Handle zero observed values before asking for a mean.
@@ -199,18 +199,18 @@ Use `aner check entry.aner --strict-declarations` on new explicitly declared scr
 
 # Translate an analysis from Python
 
-Identify the observable contract first. Preserve record order, units, missing-value policy, target leakage boundaries, output shape and numerical precision. Write down an independent expected result using a small deterministic fixture. Produce native Aner application files and use Python only as an optional reference during development.
+Begin with the observable result of the source analysis. Record a small deterministic fixture, the expected output and any assumptions about record order, units, missingness, fitted preprocessing, shape and precision. Translate the calculation into native Aner and compare the checked program's output with that expectation.
 
-| Python workflow | Paired examples | What to preserve |
+| Source operation | Native example | Comparison to make |
 | --- | --- | --- |
-| A function and a loop | [Python](skills/aner-language/examples/python/calibration.py) · [Aner](skills/aner-language/examples/calibration.aner) | Subtract each offset before summing. Both empty-input totals are 0.0. |
-| Filter rows and average a nullable field | [Python](skills/aner-language/examples/python/csv_summary.py) · [Aner](skills/aner-language/examples/csv-summary.aner) | The selected-row count includes missing readings. The mean denominator counts only present readings. IDs retain leading zeros. |
-| NumPy-style column means and centering | [Python](skills/aner-language/examples/python/feature_means.py) · [Aner](skills/aner-language/examples/feature-means.aner) | The equivalent NumPy reduction uses `axis=0, keepdims=True`. Compare matrix shape before comparing values. |
-| Nearest-neighbor classification | [Python](skills/aner-language/examples/python/knn.py) · [Aner](skills/aner-language/examples/knn.aner) | A direct 1-neighbor calculation checks predicted class IDs using the original fit order for distance ties. |
-| A neural parameter update | [Python](skills/aner-language/examples/python/gradient_step.py) · [Aner](skills/aner-language/examples/gradient-step.aner) | A direct derivative checks one MSE gradient and one SGD step using fixed initial values. |
-| Independent indexed work | [Python](skills/aner-language/examples/python/repeat.py) · [Aner](skills/aner-language/examples/repeat.aner) | Four deterministic iterations return squares. Compare results by iteration ID, independent of scheduling. |
+| Function and loop | [Calibrate readings](skills/aner-language/examples/calibration.aner) | Subtract each offset before summing. Check the empty-input total, 0.0. |
+| Filter rows and average a nullable field | [CSV summary](skills/aner-language/examples/csv-summary.aner) | Keep the four selected rows in the row count. The three observed readings determine the mean of 6.0. Keep leading zeros in IDs. |
+| Column means and centering | [Center features](skills/aner-language/examples/feature-means.aner) | Retain the reduced axis when the source expects a 1×2 result. Check shape before values. |
+| Nearest-neighbor classification | [Predict classes](skills/aner-language/examples/knn.aner) | Preserve the original fit order where distance ties depend on it and compare predicted class IDs. |
+| Neural parameter update | [Take a gradient step](skills/aner-language/examples/gradient-step.aner) | Use the same initial values and loss reduction. Compare the initial loss, parameter after one SGD step and final loss. |
+| Independent indexed work | [Repeat a simulation](skills/aner-language/examples/repeat.aner) | Four deterministic iterations return squares. Compare by iteration ID regardless of scheduling. |
 
-These Python scripts use only the standard library. The pairs establish equivalence for their fixtures. A different estimator, Pandas dtype, NumPy shape rule or PyTorch loss reduction needs its own contract and checks.
+Use the [recorded expected output](skills/aner-language/examples.json) to reproduce the examples. For the researcher's own data, establish an expectation for the estimator, dtype, reduction and shape rules used in the source analysis.
 
 - Python `//` floors for negative operands. Aner `integer_div` truncates toward zero and integer remainder follows the dividend's sign. A negative test case catches this difference. Use explicit width and overflow decisions for Python integers that may exceed Int64.
 - Aner packed arrays use zero-based nonnegative indices. `reshape` of fixed storage shares the underlying buffer. `.copy()` makes an independent array. Inspect the relevant receiver's behavior when Python code relies on slicing or mutations.
@@ -23381,86 +23381,6 @@ public fn corrected_total(raw: Array<Float64>, offset: Float64) -> Float64 {
 
 ---
 
-## skills/aner-language/examples/python/calibration.py
-
-def corrected_total(raw, offset):
-    return sum((value - offset for value in raw), 0.0)
-
-
-for readings in ([3.5, 2.0, 5.75], []):
-    print(corrected_total(readings, 0.5))
-
-
----
-
-## skills/aner-language/examples/python/csv_summary.py
-
-import csv
-from statistics import mean
-
-with open("examples/fixtures/readings.csv", newline="", encoding="utf-8") as source:
-    rows = list(csv.DictReader(source))
-included = [row["reading"] for row in rows if row["selected"] == "true"]
-observed = [float(value) for value in included if value != "NA"]
-print(len(rows))
-print(len(included))
-print(len(observed))
-print(len(included) - len(observed))
-print(mean(observed) if observed else "no observed readings")
-
-
----
-
-## skills/aner-language/examples/python/feature_means.py
-
-from statistics import mean
-
-values = [(1.0, 4.0), (3.0, 8.0)]
-means = [mean(column) for column in zip(*values)]
-# Aner's axis reduction keeps extent one. Render the same shape for comparison.
-print(f"List(1, {len(means)})")
-for value in means:
-    print(value)
-print(values[0][1] - means[1])
-
-
----
-
-## skills/aner-language/examples/python/gradient_step.py
-
-weight = 1.0
-x, target = 2.0, 4.0
-error = x * weight - target
-print(error**2)
-weight -= 0.125 * (2 * error * x)
-print(weight)
-print((x * weight - target) ** 2)
-
-
----
-
-## skills/aner-language/examples/python/knn.py
-
-training = [(0.0, 10.0), (2.0, 10.0), (8.0, 30.0), (10.0, 30.0)]
-for query in (1.0, 9.0):
-    nearest = min(training, key=lambda row: abs(row[0] - query))
-    print(nearest[1])
-
-
----
-
-## skills/aner-language/examples/python/repeat.py
-
-from statistics import mean
-
-squares = [float(iteration**2) for iteration in range(4)]
-print(len(squares))
-print(squares[3])
-print(mean(squares))
-
-
----
-
 ## skills/aner-language/examples/repeat.aner
 
 import aner.parallel
@@ -23484,37 +23404,31 @@ print(results.mean(column: 0))
   {
     "id": "calibration",
     "file": "examples/calibration.aner",
-    "expected": "9.75\n0.0\n",
-    "python": "examples/python/calibration.py"
+    "expected": "9.75\n0.0\n"
   },
   {
     "id": "csv-summary",
     "file": "examples/csv-summary.aner",
-    "expected": "5\n4\n3\n1\n6.0\n",
-    "python": "examples/python/csv_summary.py"
+    "expected": "5\n4\n3\n1\n6.0\n"
   },
   {
     "id": "feature-means",
     "file": "examples/feature-means.aner",
-    "expected": "List(1, 2)\n2.0\n6.0\n-2.0\n",
-    "python": "examples/python/feature_means.py"
+    "expected": "List(1, 2)\n2.0\n6.0\n-2.0\n"
   },
   {
     "id": "knn",
     "file": "examples/knn.aner",
-    "expected": "10.0\n30.0\n",
-    "python": "examples/python/knn.py"
+    "expected": "10.0\n30.0\n"
   },
   {
     "id": "gradient-step",
     "file": "examples/gradient-step.aner",
-    "expected": "4.0\n2.0\n0.0\n",
-    "python": "examples/python/gradient_step.py"
+    "expected": "4.0\n2.0\n0.0\n"
   },
   {
     "id": "repeat",
     "file": "examples/repeat.aner",
-    "expected": "4\n9.0\n3.5\n",
-    "python": "examples/python/repeat.py"
+    "expected": "4\n9.0\n3.5\n"
   }
 ]

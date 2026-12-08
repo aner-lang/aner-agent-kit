@@ -5,7 +5,7 @@ description: Write, translate, debug and verify native Aner application programs
 
 # Develop an Aner program
 
-Run `aner --version` and `aner --help` using the executable selected for the project. Compare the complete version with the application's `.aner-adk/manifest.json` or the manifest in the downloaded kit. If the executable is absent or the versions differ, report the observed state and identify the matching kit or executable before relying on release-specific behavior.
+Run `aner --version` and `aner --help` using the executable selected for the project. Compare the complete version with the `anerVersion` field in the [kit manifest](../../manifest.json). If the executable is absent or the versions differ, report the observed state and identify the matching kit or executable before relying on release-specific behavior.
 
 Choose the closest task below. Read its reference and at least one working example before using an unfamiliar API. Look up the import, argument labels, result and backend in the [offline API catalog](references/catalog.md). When coverage is missing, identify the unsupported or unverified operation and its effect on the requested analysis.
 
@@ -19,4 +19,4 @@ Choose the closest task below. Read its reference and at least one working examp
 
 Write UTF-8 `.aner` files in the application. Keep fixture paths relative to the documented working directory. Check the entry file, including imported modules, with `aner check study.aner`. For a new script with explicit declarations, add `--strict-declarations`. When execution is authorized, use `aner run study.aner --device cpu` for a CPU task, or use the requested supported device. Compare counts, shapes and numeric results with expected values. Repair located errors and repeat the affected checks.
 
-Record which executable ran, where it ran, the check and run exit statuses and the observed results. Preserve a failure, unavailable backend or missing runtime in the report. The [example inventory](examples.json) gives expected stdout and an independent Python calculation for each included program.
+Record which executable ran, where it ran, the check and run exit statuses and the observed results. Preserve a failure, unavailable backend or missing runtime in the report. The [example inventory](examples.json) gives expected stdout for each included entry program. Run these entries from the directory containing this skill so their fixture paths resolve.

@@ -1,47 +1,49 @@
-# Use Aner with your coding agent
+# Use the kit with your agent
 
-Start in the unpacked kit directory with Python 3.8 or later and an installed Aner runtime. Check `aner --version` against the exact `anerVersion` in `manifest.json`. Choose an existing application directory or create one with `mkdir analysis` in a separate working directory. The examples below use a sibling directory called `analysis`.
+Start the client from the directory containing `AGENTS.md`, `CLAUDE.md`, `skills/` and `manifest.json`. Run `aner --version` in the same terminal and compare it with `anerVersion` in the manifest. If you have several Aner installations, start the client with the matching executable's directory first on its PATH, or give the executable path in your request.
 
-| Client | Install from the unpacked kit | Start from the application directory |
+| Client | Start in the project root | Where it finds the instructions |
 | --- | --- | --- |
-| Codex | `python3 install.py install --project ../analysis --agent codex` | Run `codex` and mention `$aner-language`. [Codex skills](https://developers.openai.com/codex/skills/) · [Project instructions](https://developers.openai.com/codex/guides/agents-md/) |
-| Claude Code | `python3 install.py install --project ../analysis --agent claude` | Run `claude` and invoke `/aner-language`. [Claude Code skills](https://code.claude.com/docs/en/skills) · [Project memory](https://code.claude.com/docs/en/memory) |
-| OpenCode | `python3 install.py install --project ../analysis --agent opencode` | Run `opencode` with your configured model and mention `@aner-language` in v2. [OpenCode skills](https://opencode.ai/docs/skills/) · [Project instructions](https://opencode.ai/docs/instructions/) |
-| Other agents | `python3 install.py install --project ../analysis --agent manual` | Ask the agent to read `.aner-adk/AGENTS.md` and `.aner-adk/skills/aner-language/SKILL.md`. For a client without filesystem access, attach the instructions and relevant reference and example files. |
+| Codex | Run `codex` or open the project in Codex. You can request `$aner-language` explicitly. | `AGENTS.md` and `.agents/skills/aner-language/SKILL.md`. [Codex skills](https://developers.openai.com/codex/skills/) |
+| Claude Code | Run `claude`. You can invoke `/aner-language`. | `CLAUDE.md` imports `AGENTS.md`. The project skill is `.claude/skills/aner-language/SKILL.md`. [Claude Code skills](https://code.claude.com/docs/en/skills) |
+| OpenCode | Run `opencode` and choose a configured model with `/models`. | `AGENTS.md` and `.agents/skills/aner-language/SKILL.md`. [OpenCode skills](https://opencode.ai/docs/skills/) |
+| Another client | Open the project and ask the client to read `AGENTS.md`. For a model without project access, attach the skill and the relevant example or reference. | [Canonical application skill](skills/aner-language/SKILL.md) |
 
-On Windows, use `py -3` in place of `python3`. With multiple Aner installations, append `--aner "/path/to/aner"` (or the path to `aner.exe`). Start the agent with that executable's directory first on its PATH, or give the agent the same executable path in your request. The installer checks the binary's identity and every payload hash before changing the project. The kit and local Aner programs work offline. The requirements for model inference depend on your chosen provider.
+Each discovery file points to the same canonical skill. The references and examples work offline once you have the kit. Your model provider determines the connection requirements for inference.
 
-From the unpacked directory, this example installs the three client adapters together.
+## Use the kit in an existing project
 
-```sh
-python3 install.py install --project ../analysis --agent codex --agent claude --agent opencode
-cd ../analysis
-```
-
-Try this request with a local or remote model.
-
-> Write an Aner program that reads a small CSV with a score column. Use the project skill and a documented example. Create a synthetic fixture, check and run the program with the installed Aner, and compare the number of records and their mean to independently calculated values. Show the commands and the observed results.
-
-## Project files
-
-Every client reads the same canonical skill, examples and references in `.aner-adk/`. Codex and OpenCode share the discovery entry `.agents/skills/aner-language/SKILL.md`. Claude Code uses `.claude/skills/aner-language/SKILL.md`. Each entry points to the full skill in the canonical tree. The installer also creates a short project `AGENTS.md` for Codex/OpenCode or `CLAUDE.md` for Claude when that filename is free. It preserves existing instruction files. If a project already has an unrelated skill at a required adapter path, use the manual adapter or choose a different project.
-
-Installation writes only project files. Each agent continues to use its existing model and provider configuration. Users who want to share the kit with collaborators can commit the installed project files, including its hidden receipt. Keep your own code and analysis files alongside `.aner-adk/` so the managed documentation can be replaced during an update.
-
-## Updating or uninstalling
-
-From the new, unpacked kit, repeat the install command with the complete set of clients you want. It verifies the newly selected executable, replaces the prior kit and removes obsolete adapters. Repeating the same command against the same content is idempotent. Start a new agent session after switching kits to avoid stale context.
-
-From the application directory, remove all installed adapters and the managed kit with the same command for every client.
+From the project's root, place the matching kit in a new directory named `.aner-kit`. For a project shared through Git, a submodule records the exact revision so collaborators can retrieve it.
 
 ```sh
-python3 .aner-adk/install.py uninstall --project .
+git submodule add https://github.com/aner-lang/aner-agent-kit.git .aner-kit
+git -C .aner-kit switch --detach aner-0.1.3-kit-1.1.0
+git add .gitmodules .aner-kit
 ```
 
-You can also run `python3 install.py uninstall --project ../analysis` from the unpacked kit. If you edited managed files, keep a copy of the edits outside the kit and restore their original contents before updating or uninstalling. Additional files inside `.aner-adk/` must also be moved out first. Uninstall preserves existing user instructions and leaves other skills, model settings, datasets and source code in place.
+Include the submodule change in your normal project commit. Collaborators run `git submodule update --init .aner-kit`. For a local-only copy, use the following command instead and add `.aner-kit/` to the parent project's local Git excludes if needed.
 
-A local transaction directory serializes installations. Ordinary filesystem errors roll back changes. If a process was forcibly killed or its storage failed, retain `.aner-adk-transaction/` and ensure the installer is no longer running. Its `old/` tree contains prior owned files moved during the transaction. Move the transaction aside and reconcile those originals with the project before retrying.
+```sh
+git clone --branch aner-0.1.3-kit-1.1.0 https://github.com/aner-lang/aner-agent-kit.git .aner-kit
+```
 
-## Discovery checks
+Append this sentence to the project's existing `AGENTS.md` for Codex or OpenCode, creating the file if needed.
 
-Codex CLI 0.139.0 reported the project skill through its app-server `skills/list` method. OpenCode 2.4.6 reported the same skill through its local `GET /api/skill` endpoint once project indexing finished. Both checks used a freshly installed adapter in an ordinary macOS application directory. The Claude Code paths were checked against Anthropic's documentation and the generated adapter was checked locally. Live Claude Code discovery and native Linux and Windows client discovery remain unverified.
+```markdown
+For native Aner work, read the project-relative file `.aner-kit/AGENTS.md` and follow its application instructions.
+```
+
+In an existing `CLAUDE.md`, add `@.aner-kit/AGENTS.md` on its own line. These instructions give clients a route to the nested kit even when their skill discovery starts at the enclosing project root. Save new analyses in the enclosing project. Run the bundled examples with `.aner-kit/skills/aner-language` as the working directory so their relative input paths resolve.
+
+## Update an analysis project
+
+Run `aner --version` and select a matching `aner-X.Y.Z-kit-A.B.C` tag from the [official tag list](https://github.com/aner-lang/aner-agent-kit/tags). Save and commit your work first. On a project created using the README's `study` branch, replace `TAG` in these commands with that exact tag.
+
+```sh
+git fetch origin tag TAG
+git merge --no-edit TAG
+```
+
+Review any conflicts with your own changes and check the new `manifest.json`. If you use a nested checkout, run `git -C .aner-kit fetch origin tag TAG` and `git -C .aner-kit switch --detach TAG`. For a submodule, commit the updated `.aner-kit` revision in the enclosing project. For a ZIP-based project, extract the new tag into a separate directory, carry over your application files and review your changes. Start a fresh agent session so it reads the new instructions and reference.
+
+To remove a local-only nested kit, remove its instruction references and move the kit directory out of the project. For a submodule, remove its instruction references, check for local work inside it, then remove the submodule through your project's normal Git workflow.

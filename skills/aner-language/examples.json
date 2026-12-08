@@ -2,37 +2,31 @@
   {
     "id": "calibration",
     "file": "examples/calibration.aner",
-    "expected": "9.75\n0.0\n",
-    "python": "examples/python/calibration.py"
+    "expected": "9.75\n0.0\n"
   },
   {
     "id": "csv-summary",
     "file": "examples/csv-summary.aner",
-    "expected": "5\n4\n3\n1\n6.0\n",
-    "python": "examples/python/csv_summary.py"
+    "expected": "5\n4\n3\n1\n6.0\n"
   },
   {
     "id": "feature-means",
     "file": "examples/feature-means.aner",
-    "expected": "List(1, 2)\n2.0\n6.0\n-2.0\n",
-    "python": "examples/python/feature_means.py"
+    "expected": "List(1, 2)\n2.0\n6.0\n-2.0\n"
   },
   {
     "id": "knn",
     "file": "examples/knn.aner",
-    "expected": "10.0\n30.0\n",
-    "python": "examples/python/knn.py"
+    "expected": "10.0\n30.0\n"
   },
   {
     "id": "gradient-step",
     "file": "examples/gradient-step.aner",
-    "expected": "4.0\n2.0\n0.0\n",
-    "python": "examples/python/gradient_step.py"
+    "expected": "4.0\n2.0\n0.0\n"
   },
   {
     "id": "repeat",
     "file": "examples/repeat.aner",
-    "expected": "4\n9.0\n3.5\n",
-    "python": "examples/python/repeat.py"
+    "expected": "4\n9.0\n3.5\n"
   }
 ]

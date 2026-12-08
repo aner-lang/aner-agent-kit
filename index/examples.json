@@ -5,14 +5,12 @@
     {
       "id": "calibration",
       "file": "skills/aner-language/examples/calibration.aner",
-      "python": "skills/aner-language/examples/python/calibration.py",
       "imports": [],
       "expected": "9.75\n0.0\n"
     },
     {
       "id": "csv-summary",
       "file": "skills/aner-language/examples/csv-summary.aner",
-      "python": "skills/aner-language/examples/python/csv_summary.py",
       "imports": [
         "aner.data"
       ],
@@ -21,14 +19,12 @@
     {
       "id": "feature-means",
       "file": "skills/aner-language/examples/feature-means.aner",
-      "python": "skills/aner-language/examples/python/feature_means.py",
       "imports": [],
       "expected": "List(1, 2)\n2.0\n6.0\n-2.0\n"
     },
     {
       "id": "knn",
       "file": "skills/aner-language/examples/knn.aner",
-      "python": "skills/aner-language/examples/python/knn.py",
       "imports": [
         "aner.ml",
         "aner.tensor"
@@ -38,7 +34,6 @@
     {
       "id": "gradient-step",
       "file": "skills/aner-language/examples/gradient-step.aner",
-      "python": "skills/aner-language/examples/python/gradient_step.py",
       "imports": [
         "aner.nn"
       ],
@@ -47,7 +42,6 @@
     {
       "id": "repeat",
       "file": "skills/aner-language/examples/repeat.aner",
-      "python": "skills/aner-language/examples/python/repeat.py",
       "imports": [
         "aner.parallel"
       ],

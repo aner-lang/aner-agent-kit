@@ -1,17 +1,17 @@
 # Translate an analysis from Python
 
-Identify the observable contract first. Preserve record order, units, missing-value policy, target leakage boundaries, output shape and numerical precision. Write down an independent expected result using a small deterministic fixture. Produce native Aner application files and use Python only as an optional reference during development.
+Begin with the observable result of the source analysis. Record a small deterministic fixture, the expected output and any assumptions about record order, units, missingness, fitted preprocessing, shape and precision. Translate the calculation into native Aner and compare the checked program's output with that expectation.
 
-| Python workflow | Paired examples | What to preserve |
+| Source operation | Native example | Comparison to make |
 | --- | --- | --- |
-| A function and a loop | [Python](../examples/python/calibration.py) · [Aner](../examples/calibration.aner) | Subtract each offset before summing. Both empty-input totals are 0.0. |
-| Filter rows and average a nullable field | [Python](../examples/python/csv_summary.py) · [Aner](../examples/csv-summary.aner) | The selected-row count includes missing readings. The mean denominator counts only present readings. IDs retain leading zeros. |
-| NumPy-style column means and centering | [Python](../examples/python/feature_means.py) · [Aner](../examples/feature-means.aner) | The equivalent NumPy reduction uses `axis=0, keepdims=True`. Compare matrix shape before comparing values. |
-| Nearest-neighbor classification | [Python](../examples/python/knn.py) · [Aner](../examples/knn.aner) | A direct 1-neighbor calculation checks predicted class IDs using the original fit order for distance ties. |
-| A neural parameter update | [Python](../examples/python/gradient_step.py) · [Aner](../examples/gradient-step.aner) | A direct derivative checks one MSE gradient and one SGD step using fixed initial values. |
-| Independent indexed work | [Python](../examples/python/repeat.py) · [Aner](../examples/repeat.aner) | Four deterministic iterations return squares. Compare results by iteration ID, independent of scheduling. |
+| Function and loop | [Calibrate readings](../examples/calibration.aner) | Subtract each offset before summing. Check the empty-input total, 0.0. |
+| Filter rows and average a nullable field | [CSV summary](../examples/csv-summary.aner) | Keep the four selected rows in the row count. The three observed readings determine the mean of 6.0. Keep leading zeros in IDs. |
+| Column means and centering | [Center features](../examples/feature-means.aner) | Retain the reduced axis when the source expects a 1×2 result. Check shape before values. |
+| Nearest-neighbor classification | [Predict classes](../examples/knn.aner) | Preserve the original fit order where distance ties depend on it and compare predicted class IDs. |
+| Neural parameter update | [Take a gradient step](../examples/gradient-step.aner) | Use the same initial values and loss reduction. Compare the initial loss, parameter after one SGD step and final loss. |
+| Independent indexed work | [Repeat a simulation](../examples/repeat.aner) | Four deterministic iterations return squares. Compare by iteration ID regardless of scheduling. |
 
-These Python scripts use only the standard library. The pairs establish equivalence for their fixtures. A different estimator, Pandas dtype, NumPy shape rule or PyTorch loss reduction needs its own contract and checks.
+Use the [recorded expected output](../examples.json) to reproduce the examples. For the researcher's own data, establish an expectation for the estimator, dtype, reduction and shape rules used in the source analysis.
 
 - Python `//` floors for negative operands. Aner `integer_div` truncates toward zero and integer remainder follows the dividend's sign. A negative test case catches this difference. Use explicit width and overflow decisions for Python integers that may exceed Int64.
 - Aner packed arrays use zero-based nonnegative indices. `reshape` of fixed storage shares the underlying buffer. `.copy()` makes an independent array. Inspect the relevant receiver's behavior when Python code relies on slicing or mutations.
